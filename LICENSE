@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 Linux Guard Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+NOTA IMPORTANTE SOBRE O MOTOR CLAMAV:
+
+Esta licença MIT cobre exclusivamente o código do Linux Guard (backend em
+Python/FastAPI, interface gráfica em Python/PySide6, scripts de instalação e
+empacotamento). O Linux Guard NÃO inclui nem redistribui o código-fonte ou os
+binários do ClamAV — ele apenas orquestra, via subprocess, uma instalação do
+ClamAV já presente no sistema (instalada separadamente através do gerenciador
+de pacotes da distribuição).
+
+O ClamAV é um projeto independente, mantido pela Cisco Systems, licenciado sob
+a GNU General Public License v2 (GPLv2). Se você redistribuir o Linux Guard
+em conjunto com binários do ClamAV (por exemplo, num pacote que instale ambos
+automaticamente), a distribuição desses binários está sujeita aos termos da
+GPLv2, não a esta licença MIT. Consulte https://www.clamav.net/ e o arquivo
+de licença do próprio ClamAV para mais detalhes.

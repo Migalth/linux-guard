@@ -1,0 +1,18 @@
+post_install() {
+    echo "Configurando o ambiente Python do Linux Guard (isso pode levar um minuto)..."
+    if [ ! -d /opt/linuxguard/.venv ]; then
+        python3 -m venv /opt/linuxguard/.venv
+    fi
+    /opt/linuxguard/.venv/bin/pip install --upgrade pip --quiet
+    /opt/linuxguard/.venv/bin/pip install -r /opt/linuxguard/requirements.txt --quiet
+    echo "Linux Guard instalado. Abra pelo menu de aplicativos ou rode: linuxguard"
+}
+
+pre_remove() {
+    echo "Nota: se você ativou 'Iniciar com o sistema', rode antes (como seu usuário normal, sem sudo):"
+    echo "  /opt/linuxguard/scripts/service_ctl.sh uninstall"
+}
+
+post_remove() {
+    rm -rf /opt/linuxguard/.venv
+}

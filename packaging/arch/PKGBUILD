@@ -1,0 +1,55 @@
+# Maintainer: Linux Guard Project <noreply@example.com>
+#
+# NOTA DE TRANSPARÊNCIA: este PKGBUILD segue a estrutura padrão do Arch
+# (makepkg) e foi revisado com cuidado, mas não foi testado com "makepkg"
+# de verdade (a ferramenta não está disponível no ambiente onde este
+# projeto foi construído). Ajustes podem ser necessários — abra uma issue
+# se encontrar algum problema.
+#
+# Uso (em uma máquina Arch/Manjaro com base-devel instalado):
+#   cd packaging/arch && makepkg -si
+
+pkgname=linuxguard
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Antivírus com interface gráfica para Linux (motor ClamAV)"
+arch=('any')
+url="https://github.com/example/linuxguard"
+license=('MIT')
+depends=('python' 'python-pip' 'clamav')
+install=linuxguard.install
+
+# Empacota a partir do diretório do projeto já presente localmente
+# (assume que este PKGBUILD roda de dentro do repositório clonado/extraído,
+# em packaging/arch/, com o restante do projeto duas pastas acima).
+source=()
+sha256sums=()
+
+package() {
+    local proj_dir="$startdir/../.."
+
+    install -dm755 "$pkgdir/opt/linuxguard"
+    cp -a "$proj_dir/backend" "$proj_dir/frontend" "$proj_dir/scripts" \
+          "$proj_dir/systemd" "$proj_dir/assets" "$proj_dir/app.py" \
+          "$proj_dir/requirements.txt" "$proj_dir/README.md" "$proj_dir/LICENSE" "$proj_dir/VERSION" \
+          "$proj_dir/linuxguard.desktop" "$pkgdir/opt/linuxguard/"
+
+    find "$pkgdir/opt/linuxguard" -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
+    chmod +x "$pkgdir/opt/linuxguard"/scripts/*.sh
+
+    install -dm755 "$pkgdir/usr/share/applications"
+    sed "s|__INSTALL_DIR__|/opt/linuxguard|g" "$proj_dir/linuxguard.desktop" \
+        | sed "s|Icon=.*|Icon=linuxguard|" \
+        > "$pkgdir/usr/share/applications/linuxguard.desktop"
+
+    install -dm755 "$pkgdir/usr/share/icons/hicolor/256x256/apps"
+    install -m644 "$proj_dir/assets/icon.png" \
+        "$pkgdir/usr/share/icons/hicolor/256x256/apps/linuxguard.png"
+
+    install -dm755 "$pkgdir/usr/bin"
+    cat > "$pkgdir/usr/bin/linuxguard" << 'EOF'
+#!/bin/bash
+exec /opt/linuxguard/scripts/run.sh "$@"
+EOF
+    chmod +x "$pkgdir/usr/bin/linuxguard"
+}

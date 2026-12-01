@@ -1,0 +1,17 @@
+[Unit]
+Description=Linux Guard - Backend (motor de varredura ClamAV)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=__INSTALL_DIR__/scripts/run_backend.sh
+Restart=on-failure
+RestartSec=3
+# Nunca roda como root: este é um serviço --user, herda o UID de quem o ativou.
+# Limites defensivos para não deixar o backend consumir recursos demais caso
+# algo trave (ex: um scan preso) — parte do pedido de reduzir consumo de CPU/RAM.
+MemoryMax=512M
+CPUWeight=50
+
+[Install]
+WantedBy=default.target

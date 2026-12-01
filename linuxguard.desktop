@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Linux Guard
+Comment=Antivírus para Linux com motor ClamAV
+Exec=__INSTALL_DIR__/scripts/run.sh
+Icon=__INSTALL_DIR__/assets/icon.png
+Terminal=false
+Categories=System;Security;Utility;
+StartupNotify=true
